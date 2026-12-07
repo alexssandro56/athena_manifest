@@ -24,9 +24,9 @@ ATHENA é uma custom ROM para Android 17 que junta:
 | [athena_manifest](https://github.com/alexssandro56/athena_manifest) | este manifest |
 | [android_vendor_athena](https://github.com/alexssandro56/android_vendor_athena) | `vendor/athena` |
 | [android_packages_apps_AthenaCenter](https://github.com/alexssandro56/android_packages_apps_AthenaCenter) | `packages/apps/AthenaCenter` |
-| `android_frameworks_base` (fork, você cria) | `frameworks/base` |
-| `android_frameworks_native` (fork, você cria) | `frameworks/native` |
-| `android_packages_apps_Settings` (fork, você cria) | `packages/apps/Settings` |
+| [android_frameworks_base](https://github.com/alexssandro56/android_frameworks_base) (cópia do `zero-17` da ZeroOne) | `frameworks/base` |
+| [android_frameworks_native](https://github.com/alexssandro56/android_frameworks_native) (cópia do `zero-17` da ZeroOne) | `frameworks/native` |
+| [android_packages_apps_Settings](https://github.com/alexssandro56/android_packages_apps_Settings) (cópia do `zero-17` da ZeroOne) | `packages/apps/Settings` |
 
 ## Arquivos
 
@@ -98,9 +98,10 @@ de cada um:
 
 ## Port (Infinity X e Pentas)
 
-1. No GitHub, faça **Fork** de `ZeroOne-OS/android_frameworks_base`,
-   `ZeroOne-OS/android_packages_apps_Settings` e `ZeroOne-OS/android_frameworks_native`, e crie
-   neles o branch `athena-17` a partir de `zero-17`.
+1. Os forks já existem na sua conta (`android_frameworks_base`, `android_frameworks_native`,
+   `android_packages_apps_Settings`), com o histórico completo do `zero-17` da ZeroOne nos
+   branches `zero-17` e `athena-17`. Os commits da ATHENA vão no `athena-17`; o `zero-17` serve
+   para acompanhar as atualizações da ZeroOne.
 2. Numa árvore sincronizada:
    ```bash
    vendor/athena/tools/athena-port.sh frameworks/base
