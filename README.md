@@ -8,7 +8,7 @@ ATHENA é uma custom ROM para Android 17 que junta:
 |---|---|---|
 | **LineageOS 24** | [LineageOS](https://github.com/LineageOS) | base de tudo |
 | **ZeroOne OS** | [ZeroOne-OS](https://github.com/ZeroOne-OS) | este manifest parte do manifest dela (`zero-17`) |
-| **Infinity X** | [ProjectInfinity-X](https://github.com/ProjectInfinity-X) | OmniJaws e OmniStyle já incluídos; recursos do framework por cherry-pick |
+| **Infinity X** | [ProjectInfinity-X](https://github.com/ProjectInfinity-X) | OmniStyle já incluído; o resto depende do framework dele (veja "Infinity X") |
 | **Pentas** | [Yasvara](https://github.com/Yasvara/android_packages_apps_Pentas) | `snippets/athena-pentas.xml`, depois do port |
 | **ATHENA** | este projeto | `vendor/athena` e o app Athena Center |
 
@@ -26,6 +26,7 @@ ATHENA é uma custom ROM para Android 17 que junta:
 | [android_packages_apps_AthenaCenter](https://github.com/alexssandro56/android_packages_apps_AthenaCenter) | `packages/apps/AthenaCenter` |
 | `android_frameworks_base` (fork, você cria) | `frameworks/base` |
 | `android_frameworks_native` (fork, você cria) | `frameworks/native` |
+| `android_packages_apps_Settings` (fork, você cria) | `packages/apps/Settings` |
 
 ## Arquivos
 
@@ -33,8 +34,9 @@ ATHENA é uma custom ROM para Android 17 que junta:
 |---|---|
 | `default.xml` | manifest da ZeroOne OS (LineageOS 24 + ZeroOne), sem mudanças além dos includes no fim |
 | `snippets/lineage.xml`, `snippets/zeroone.xml` | vêm da ZeroOne OS |
-| `snippets/athena.xml` | o que a ATHENA adiciona: vendor, Athena Center, OmniJaws, OmniStyle |
-| `snippets/athena-pentas.xml` | Pentas, Rekam, FrameFX e os forks do framework; **comentado** no `default.xml` até o port ficar pronto |
+| `snippets/athena.xml` | o que a ATHENA adiciona: vendor, Athena Center, OmniStyle |
+| `snippets/athena-infinity.xml` | seus forks de `frameworks/base` e `Settings` + OmniJaws, AxQuickLook, ThemeStore, Themes; **comentado** até o port |
+| `snippets/athena-pentas.xml` | Pentas, Rekam, FrameFX e o fork de `frameworks/native`; **comentado** até o port (precisa também do `athena-infinity.xml`) |
 
 ## Sincronizar
 
@@ -71,21 +73,50 @@ PRODUCT_NAME := athena_<device>
 
 e registre-o no `AndroidProducts.mk`.
 
-## Recursos do Infinity X e Pentas (port)
+## Infinity X
 
-1. No GitHub, faça **Fork** de `ZeroOne-OS/android_frameworks_base` e de
-   `ZeroOne-OS/android_frameworks_native` e crie neles o branch `athena-17` a partir de `zero-17`.
+O Infinity X guarda os repositórios principais (`frameworks_base`, `packages_apps_Settings`,
+`packages_apps_Launcher3`) no **Gitea** (`gitea.com/projectInfinity-x`), não no GitHub. Quase
+todos os recursos dele (barra de status, QS, tela de bloqueio, personalizações) estão nesses
+repositórios, por isso entram por cherry-pick no seu fork.
+
+Situação dos repositórios do GitHub deles no branch `17`, olhando os imports e o `Android.bp`
+de cada um:
+
+| Repositório | Situação na ATHENA |
+|---|---|
+| `packages_apps_OmniStyle` | **incluído**: não usa nada do framework do Infinity |
+| `packages_services_OmniJaws` (clima) | precisa do `OmniJawsClient` do `frameworks_base` deles → `athena-infinity.xml` |
+| `packages_services_AxQuickLook` | também usa o `OmniJawsClient` → `athena-infinity.xml` |
+| `packages_apps_ThemeStore` | precisa dos módulos `glide-*-prebuilt` da árvore deles → `athena-infinity.xml` |
+| `packages_overlays_Themes` | ícones, fontes e formas; só aparecem com o Settings/ThemePicker deles → `athena-infinity.xml` |
+| `packages_apps_Sandbox`, `packages_apps_AppLocker`, `packages_apps_LMOFreeform`, `packages_apps_ColumbusService` | a ZeroOne já traz esses apps |
+| `packages_apps_GameSpace` | não incluído: o Pentas faz esse papel |
+| `packages_apps_FaceUnlock` | precisa do HAL `vendor.aospa.biometrics.face` e de mudanças no framework |
+| `packages_apps_Parts` | substitui o LineageParts; só faz sentido junto com o Settings deles |
+| `packages_apps_TouchGestures`, `PocketMode`, `BtHelper`, `ParanoidSense`, `Pif`, `vendor_bcr`, `vendor_themes` | sem branch `17` |
+
+## Port (Infinity X e Pentas)
+
+1. No GitHub, faça **Fork** de `ZeroOne-OS/android_frameworks_base`,
+   `ZeroOne-OS/android_packages_apps_Settings` e `ZeroOne-OS/android_frameworks_native`, e crie
+   neles o branch `athena-17` a partir de `zero-17`.
 2. Numa árvore sincronizada:
    ```bash
    vendor/athena/tools/athena-port.sh frameworks/base
+   vendor/athena/tools/athena-port.sh packages/apps/Settings
    vendor/athena/tools/athena-port.sh frameworks/native
    ```
-   O script lista os commits da Yasvara (Pentas, Nada, FrameFX, Pantau) e do Infinity X
-   que o LineageOS não tem. Escolha os commits, faça `git cherry-pick` e compile entre um e outro.
-3. Copie `vendor/yasvara/pantau` da [Yasvara](https://github.com/Yasvara/android_vendor_yasvara)
-   para `vendor/athena/pantau` (Apache-2.0, mantenha os créditos).
-4. Descomente `snippets/athena-pentas.xml` no `default.xml` e defina
-   `TARGET_INCLUDE_PENTAS := true` no produto do aparelho.
+   O script busca o Infinity X (Gitea ou GitHub, conforme o repositório) e a Yasvara, e lista os
+   commits que o LineageOS não tem. Escolha os commits, faça `git cherry-pick` e compile entre um
+   e outro.
+3. **Infinity X:** com o `OmniJawsClient` e os recursos escolhidos no fork, descomente
+   `snippets/athena-infinity.xml` no `default.xml` e defina `ATHENA_INCLUDE_INFINITY := true`
+   no produto do aparelho.
+4. **Pentas:** traga os commits Nada/Pentas da Yasvara, copie `vendor/yasvara/pantau` da
+   [Yasvara](https://github.com/Yasvara/android_vendor_yasvara) para `vendor/athena/pantau`
+   (Apache-2.0, mantenha os créditos), descomente `snippets/athena-pentas.xml` e defina
+   `TARGET_INCLUDE_PENTAS := true`.
 
 ## Créditos
 
