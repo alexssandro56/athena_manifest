@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- What ATHENA adds on top of ZeroOne OS (LineageOS 24 + ZeroOne). -->
+<manifest>
+  <remote name="athena"   fetch="https://github.com/alexssandro56/" revision="refs/heads/athena-17" />
+  <remote name="infinity" fetch="https://github.com/ProjectInfinity-X/" revision="refs/heads/17" />
+
+  <!-- ATHENA's own repos -->
+  <project path="vendor/athena" name="android_vendor_athena" remote="athena" />
+  <project path="packages/apps/AthenaCenter" name="android_packages_apps_AthenaCenter" remote="athena" />
+
+  <!-- From Infinity X: apps that build on stock LineageOS -->
+  <project path="packages/services/OmniJaws" name="packages_services_OmniJaws" remote="infinity" />
+  <project path="packages/apps/OmniStyle" name="packages_apps_OmniStyle" remote="infinity" />
+</manifest>

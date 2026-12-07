@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ZeroOne OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- What ZeroOne OS adds to LineageOS's manifest (its own forks are in default.xml and
+     snippets/lineage.xml). -->
+<manifest>
+  <remote name="gitlab"
+          fetch="https://gitlab.com/"
+          revision="seventeen" />
+
+  <!-- ZeroOne's own apps -->
+  <project path="packages/apps/ZeroOneHub" name="ZeroOne-OS/android_packages_apps_ZeroOneHub" remote="github" revision="refs/heads/zero-17" />
+
+  <!-- Apps from their original authors (cloned into ZeroOne-OS) -->
+  <project path="packages/apps/LMOFreeform" name="ZeroOne-OS/android_packages_apps_LMOFreeform" remote="github" revision="refs/heads/zero-17" />
+  <project path="packages/apps/LMOSystemUIClock" name="ZeroOne-OS/android_packages_apps_LMOSystemUIClock" remote="github" revision="refs/heads/zero-17" />
+  <project path="packages/apps/ColumbusService" name="ZeroOne-OS/android_packages_apps_ColumbusService" remote="github" revision="refs/heads/zero-17" />
+  <project path="packages/apps/ParanoidSense" name="ZeroOne-OS/android_packages_apps_ParanoidSense" remote="github" revision="refs/heads/zero-17" />
+  <project path="packages/apps/Smartspacer" name="ZeroOne-OS/android_packages_apps_Smartspacer" remote="github" revision="refs/heads/zero-17" />
+
+  <!-- Cloax (AxionOS's AxSandbox), its app lock and its services -->
+  <project path="packages/apps/Cloax" name="ZeroOne-OS/android_packages_apps_Cloax" remote="github" revision="refs/heads/zero-17" />
+  <project path="packages/apps/AppLocker" name="ZeroOne-OS/android_packages_apps_AppLocker" remote="github" revision="refs/heads/zero-17" />
+  <project path="vendor/cloax" name="ZeroOne-OS/android_vendor_cloax" remote="github" revision="refs/heads/zero-17" />
+
+  <!-- Pixel GMS (PixelOS), inherited by vendor/lineage/config/zeroone.mk -->
+  <project path="vendor/pixel/gms" name="PixelOS-AOSP/proprietary_vendor_pixel_gms-17" remote="gitlab" clone-depth="1" />
+  <!-- ReVanced (rootless bind-mounted patched YouTube & YouTube Music) -->
+  <project path="vendor/revanced" name="Pixelify-AOSP/vendor_revanced" remote="github" revision="17.2" clone-depth="1" />
+  <!-- Libraries the ported SystemUI and Settings features use -->
+  <project path="vendor/support" name="ZeroOne-OS/android_vendor_support" remote="github" revision="refs/heads/zero-17" />
+  <project path="external/FadingEdgeLayout" name="ZeroOne-OS/android_external_FadingEdgeLayout" remote="github" revision="refs/heads/zero-17" />
+</manifest>
