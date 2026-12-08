@@ -65,7 +65,7 @@ Enquanto os repositórios forem privados, o `repo` precisa da sua autenticação
 
 ```bash
 source build/envsetup.sh
-lunch athena_onyx-bp4a-userdebug   # confira o nome do release rodando "lunch" sem argumentos
+athena onyx                       # = lunch athena_onyx-cp2a-userdebug (Android 17)
 m bacon -j$(nproc --all)
 ```
 
