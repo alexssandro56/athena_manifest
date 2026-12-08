@@ -9,7 +9,7 @@ ATHENA é uma custom ROM para Android 17 que junta:
 | **LineageOS 24** | [LineageOS](https://github.com/LineageOS) | base de tudo |
 | **ZeroOne OS** | [ZeroOne-OS](https://github.com/ZeroOne-OS) | este manifest parte do manifest dela (`zero-17`) |
 | **Infinity X** | [ProjectInfinity-X](https://github.com/ProjectInfinity-X) | OmniStyle já incluído; o resto depende do framework dele (veja "Infinity X") |
-| **Pentas** | [Yasvara](https://github.com/Yasvara/android_packages_apps_Pentas) | `snippets/athena-pentas.xml`, depois do port |
+| **Pentas** | [Yasvara](https://github.com/Yasvara/android_packages_apps_Pentas), versão da [ShadeDark](https://github.com/aospa-shadedark/android_packages_apps_Pentas) | `snippets/athena-pentas.xml`, depois do port do GameSpace |
 | **ATHENA** | este projeto | `vendor/athena` e o app Athena Center |
 
 - Versão: **1.0 "Aegis"** (o escudo de Atena)
@@ -36,7 +36,6 @@ da ATHENA no branch `athena-17` (o `zero-17` acompanha a ZeroOne):
 | [android_packages_apps_Cloax](https://github.com/AthenaOs-onyx/android_packages_apps_Cloax) | `packages/apps/Cloax` |
 | [android_packages_apps_LMOFreeform](https://github.com/AthenaOs-onyx/android_packages_apps_LMOFreeform) | `packages/apps/LMOFreeform` |
 | [android_packages_apps_BypassCharging](https://github.com/AthenaOs-onyx/android_packages_apps_BypassCharging) | `packages/apps/BypassCharging` (só no onyx) |
-| [android_frameworks_native](https://github.com/AthenaOs-onyx/android_frameworks_native) | `frameworks/native` (só com o Pentas) |
 
 ## Arquivos
 
@@ -46,7 +45,7 @@ da ATHENA no branch `athena-17` (o `zero-17` acompanha a ZeroOne):
 | `snippets/lineage.xml`, `snippets/zeroone.xml` | vêm da ZeroOne OS |
 | `snippets/athena.xml` | o que a ATHENA adiciona: os forks da organização, vendor, Athena Center, OmniStyle, OmniJaws (clima) e OptimizationEngine (Lunaris) |
 | `snippets/athena-infinity.xml` | AxQuickLook, ThemeStore, Themes; **comentado** até o port |
-| `snippets/athena-pentas.xml` | Pentas, Rekam, FrameFX e o fork de `frameworks/native`; **comentado** até o port (precisa também do `athena-infinity.xml`) |
+| `snippets/athena-pentas.xml` | Pentas (da ShadeDark); **comentado** até o port do GameSpace no `frameworks_base` |
 
 ## Sincronizar
 
@@ -122,13 +121,13 @@ de cada um:
 3. **Infinity X:** com o `OmniJawsClient` e os recursos escolhidos no fork, descomente
    `snippets/athena-infinity.xml` no `default.xml` e defina `ATHENA_INCLUDE_INFINITY := true`
    no produto do aparelho.
-4. **Pentas:** traga os commits Nada/Pentas da Yasvara, copie `vendor/yasvara/pantau` da
-   [Yasvara](https://github.com/Yasvara/android_vendor_yasvara) para `vendor/athena/pantau`
-   (Apache-2.0, mantenha os créditos), descomente `snippets/athena-pentas.xml` e defina
-   `TARGET_INCLUDE_PENTAS := true`.
+4. **Pentas:** a ATHENA usa a versão da [ShadeDark](https://github.com/aospa-shadedark/android_packages_apps_Pentas)
+   (branch `calcite`), que só precisa do GameSpace e do `PentasSessionBinder` no `frameworks_base`
+   (commits do AOSPA ShadeDark portados num branch do fork, com PR). Depois do merge, descomente
+   `snippets/athena-pentas.xml` e defina `TARGET_INCLUDE_PENTAS := true`.
 
 ## Créditos
 
-LineageOS, ZeroOne OS, Project Infinity X, Yasvara (Pentas, a partir do GameSpace de
-chaldeaprjkt) e OmniROM (OmniJaws, OmniStyle). `git cherry-pick` preserva o autor original
+LineageOS, ZeroOne OS, Project Infinity X, Lunaris AOSP, AOSPA ShadeDark, Yasvara (Pentas, a partir
+do GameSpace de chaldeaprjkt) e OmniROM (OmniJaws, OmniStyle). `git cherry-pick` preserva o autor original
 dos commits: mantenha assim.
