@@ -11,14 +11,9 @@
        AxThemeStore:          glide-*-prebuilt modules from Infinity's tree
        Themes:                selectable only from Infinity's Settings/ThemePicker
 
-     Include from default.xml once frameworks/base (and Settings) carry those
+     Include from default.xml once frameworks/base and Settings (snippets/athena.xml) carry those
      ports, then set ATHENA_INCLUDE_INFINITY := true (README.md, "Infinity X"). -->
 <manifest>
-  <remove-project path="frameworks/base" />
-  <project path="frameworks/base" name="android_frameworks_base" remote="athenaos" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
-  <remove-project path="packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="athena" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
-
   <project path="packages/services/OmniJaws" name="packages_services_OmniJaws" remote="infinity" />
   <project path="packages/services/AxQuickLook" name="packages_services_AxQuickLook" remote="infinity" />
   <project path="packages/apps/ThemeStore" name="packages_apps_ThemeStore" remote="infinity" />

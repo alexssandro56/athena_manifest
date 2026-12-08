@@ -9,6 +9,19 @@
   <remote name="athenaos" fetch="https://github.com/AthenaOs-onyx/" revision="refs/heads/athena-17" />
   <remote name="infinity" fetch="https://github.com/ProjectInfinity-X/" revision="refs/heads/17" />
 
+  <!-- ZeroOne forks in the AthenaOs-onyx organization: ATHENA's changes go on athena-17 -->
+  <remove-project path="frameworks/base" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="athenaos" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <remove-project path="packages/apps/Settings" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="athenaos" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <remove-project path="vendor/lineage" />
+  <project path="vendor/lineage" name="android_vendor_lineage" remote="athenaos" />
+  <remove-project path="packages/apps/Cloax" />
+  <project path="packages/apps/Cloax" name="android_packages_apps_Cloax" remote="athenaos" />
+  <remove-project path="packages/apps/LMOFreeform" />
+  <project path="packages/apps/LMOFreeform" name="android_packages_apps_LMOFreeform" remote="athenaos" />
+  <project path="packages/apps/BypassCharging" name="android_packages_apps_BypassCharging" remote="athenaos" />
+
   <!-- ATHENA's own repos -->
   <project path="vendor/athena" name="android_vendor_athena" remote="athena" />
   <project path="packages/apps/AthenaCenter" name="android_packages_apps_AthenaCenter" remote="athena" />

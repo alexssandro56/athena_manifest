@@ -24,9 +24,19 @@ ATHENA é uma custom ROM para Android 17 que junta:
 | [athena_manifest](https://github.com/alexssandro56/athena_manifest) | este manifest |
 | [android_vendor_athena](https://github.com/alexssandro56/android_vendor_athena) | `vendor/athena` |
 | [android_packages_apps_AthenaCenter](https://github.com/alexssandro56/android_packages_apps_AthenaCenter) | `packages/apps/AthenaCenter` |
-| [android_frameworks_base](https://github.com/AthenaOs-onyx/android_frameworks_base) (fork da ZeroOne, na organização AthenaOs-onyx) | `frameworks/base` |
-| [android_frameworks_native](https://github.com/alexssandro56/android_frameworks_native) (cópia do `zero-17` da ZeroOne) | `frameworks/native` |
-| [android_packages_apps_Settings](https://github.com/alexssandro56/android_packages_apps_Settings) (cópia do `zero-17` da ZeroOne) | `packages/apps/Settings` |
+
+Forks da ZeroOne na organização [AthenaOs-onyx](https://github.com/AthenaOs-onyx), com as mudanças
+da ATHENA no branch `athena-17` (o `zero-17` acompanha a ZeroOne):
+
+| Repositório | Caminho na árvore |
+|---|---|
+| [android_frameworks_base](https://github.com/AthenaOs-onyx/android_frameworks_base) | `frameworks/base` |
+| [android_packages_apps_Settings](https://github.com/AthenaOs-onyx/android_packages_apps_Settings) | `packages/apps/Settings` |
+| [android_vendor_lineage](https://github.com/AthenaOs-onyx/android_vendor_lineage) | `vendor/lineage` |
+| [android_packages_apps_Cloax](https://github.com/AthenaOs-onyx/android_packages_apps_Cloax) | `packages/apps/Cloax` |
+| [android_packages_apps_LMOFreeform](https://github.com/AthenaOs-onyx/android_packages_apps_LMOFreeform) | `packages/apps/LMOFreeform` |
+| [android_packages_apps_BypassCharging](https://github.com/AthenaOs-onyx/android_packages_apps_BypassCharging) | `packages/apps/BypassCharging` (só no onyx) |
+| [android_frameworks_native](https://github.com/alexssandro56/android_frameworks_native) (cópia do `zero-17` da ZeroOne) | `frameworks/native` (só com o Pentas) |
 
 ## Arquivos
 
@@ -34,8 +44,8 @@ ATHENA é uma custom ROM para Android 17 que junta:
 |---|---|
 | `default.xml` | manifest da ZeroOne OS (LineageOS 24 + ZeroOne), sem mudanças além dos includes no fim |
 | `snippets/lineage.xml`, `snippets/zeroone.xml` | vêm da ZeroOne OS |
-| `snippets/athena.xml` | o que a ATHENA adiciona: vendor, Athena Center, OmniStyle |
-| `snippets/athena-infinity.xml` | seus forks de `frameworks/base` e `Settings` + OmniJaws, AxQuickLook, ThemeStore, Themes; **comentado** até o port |
+| `snippets/athena.xml` | o que a ATHENA adiciona: os forks da organização, vendor, Athena Center, OmniStyle |
+| `snippets/athena-infinity.xml` | OmniJaws, AxQuickLook, ThemeStore, Themes; **comentado** até o port |
 | `snippets/athena-pentas.xml` | Pentas, Rekam, FrameFX e o fork de `frameworks/native`; **comentado** até o port (precisa também do `athena-infinity.xml`) |
 
 ## Sincronizar
@@ -98,10 +108,8 @@ de cada um:
 
 ## Port (Infinity X e Pentas)
 
-1. Os forks já existem (`android_frameworks_base` na organização AthenaOs-onyx; `android_frameworks_native` e
-   `android_packages_apps_Settings`), com o histórico completo do `zero-17` da ZeroOne nos
-   branches `zero-17` e `athena-17`. Os commits da ATHENA vão no `athena-17`; o `zero-17` serve
-   para acompanhar as atualizações da ZeroOne.
+1. Os commits da ATHENA vão no branch `athena-17` dos forks (veja "Repositórios"); o `zero-17`
+   serve para acompanhar as atualizações da ZeroOne.
 2. Numa árvore sincronizada:
    ```bash
    vendor/athena/tools/athena-port.sh frameworks/base
