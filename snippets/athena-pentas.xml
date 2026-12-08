@@ -5,13 +5,13 @@
 -->
 <!-- Pentas (Yasvara game sidebar) and what it needs. Pentas's Android.bp uses
      filegroups from Yasvara's frameworks/base (Nada), so it needs frameworks/base from
-     snippets/athena-infinity.xml (your fork) plus frameworks/native below,
-     both with the Yasvara changes ported in. Include both snippets only after the port (README.md, "Pentas"). -->
+     snippets/athena.xml (AthenaOs-onyx fork) plus frameworks/native below,
+     both with the Yasvara changes ported in. Include only after the port (README.md, "Pentas"). -->
 <manifest>
   <remote name="yasvara" fetch="https://github.com/Yasvara/" revision="refs/heads/yasvara-17.0" />
 
   <remove-project path="frameworks/native" />
-  <project path="frameworks/native" name="android_frameworks_native" remote="athena" groups="pdk,sysui-studio" />
+  <project path="frameworks/native" name="android_frameworks_native" remote="athenaos" groups="pdk,sysui-studio" />
 
   <project path="packages/apps/Pentas" name="android_packages_apps_Pentas" remote="yasvara" />
   <project path="packages/apps/Rekam" name="android_packages_apps_Rekam" remote="yasvara" />

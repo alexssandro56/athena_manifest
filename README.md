@@ -36,7 +36,7 @@ da ATHENA no branch `athena-17` (o `zero-17` acompanha a ZeroOne):
 | [android_packages_apps_Cloax](https://github.com/AthenaOs-onyx/android_packages_apps_Cloax) | `packages/apps/Cloax` |
 | [android_packages_apps_LMOFreeform](https://github.com/AthenaOs-onyx/android_packages_apps_LMOFreeform) | `packages/apps/LMOFreeform` |
 | [android_packages_apps_BypassCharging](https://github.com/AthenaOs-onyx/android_packages_apps_BypassCharging) | `packages/apps/BypassCharging` (só no onyx) |
-| [android_frameworks_native](https://github.com/alexssandro56/android_frameworks_native) (cópia do `zero-17` da ZeroOne) | `frameworks/native` (só com o Pentas) |
+| [android_frameworks_native](https://github.com/AthenaOs-onyx/android_frameworks_native) | `frameworks/native` (só com o Pentas) |
 
 ## Arquivos
 
