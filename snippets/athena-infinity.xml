@@ -15,7 +15,7 @@
      ports, then set ATHENA_INCLUDE_INFINITY := true (README.md, "Infinity X"). -->
 <manifest>
   <remove-project path="frameworks/base" />
-  <project path="frameworks/base" name="android_frameworks_base" remote="athena" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="athenaos" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
   <remove-project path="packages/apps/Settings" />
   <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="athena" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
 

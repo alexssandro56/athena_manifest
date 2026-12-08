@@ -6,6 +6,7 @@
 <!-- What ATHENA adds on top of ZeroOne OS (LineageOS 24 + ZeroOne). -->
 <manifest>
   <remote name="athena"   fetch="https://github.com/alexssandro56/" revision="refs/heads/athena-17" />
+  <remote name="athenaos" fetch="https://github.com/AthenaOs-onyx/" revision="refs/heads/athena-17" />
   <remote name="infinity" fetch="https://github.com/ProjectInfinity-X/" revision="refs/heads/17" />
 
   <!-- ATHENA's own repos -->
