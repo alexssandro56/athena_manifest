@@ -1110,4 +1110,6 @@
   <!-- <include name="snippets/athena-infinity.xml" /> -->
   <!-- Pentas (AOSPA ShadeDark's), on top of GameSpace in frameworks/base -->
   <include name="snippets/athena-pentas.xml" />
+  <!-- LockStyles (Lunaris); uncomment once frameworks/base has it (README.md, "LockStyles") -->
+  <!-- <include name="snippets/athena-lockstyles.xml" /> -->
 </manifest>

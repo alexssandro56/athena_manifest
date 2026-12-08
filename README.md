@@ -45,7 +45,8 @@ da ATHENA no branch `athena-17` (o `zero-17` acompanha a ZeroOne):
 | `snippets/lineage.xml`, `snippets/zeroone.xml` | vêm da ZeroOne OS |
 | `snippets/athena.xml` | o que a ATHENA adiciona: os forks da organização, vendor, Athena Center, OmniStyle, OmniJaws (clima), AxQuickLook e OptimizationEngine (Lunaris) |
 | `snippets/athena-infinity.xml` | ThemeStore, Themes; **comentado** até o port |
-| `snippets/athena-pentas.xml` | Pentas (da ShadeDark); **comentado** até o port do GameSpace no `frameworks_base` |
+| `snippets/athena-pentas.xml` | Pentas (da ShadeDark), em cima do GameSpace do `frameworks_base` |
+| `snippets/athena-lockstyles.xml` | LockStyles (Lunaris) e o TensorFlow do Lunaris (`libtensorflowlite_jni`); **comentado** até o LockStyles e o blur entrarem no `frameworks_base` |
 
 ## Sincronizar
 
@@ -125,6 +126,17 @@ de cada um:
    (branch `calcite`), que só precisa do GameSpace e do `PentasSessionBinder` no `frameworks_base`
    (commits do AOSPA ShadeDark portados num branch do fork, com PR). Depois do merge, descomente
    `snippets/athena-pentas.xml` e defina `TARGET_INCLUDE_PENTAS := true`.
+
+## LockStyles
+
+Os estilos de relógio da tela de bloqueio do Lunaris precisam de:
+
+1. no `frameworks_base` da organização: os branches `athena-17-ax-platform`, `athena-17-ax-blur` e
+   `athena-17-lockstyles` mesclados no `athena-17`;
+2. `vendor/athena/sdk/ax_blur` (já está lá);
+3. descomentar `snippets/athena-lockstyles.xml` no `default.xml` (traz o app e troca o
+   `external/tensorflow` pelo do Lunaris, que cria a `libtensorflowlite_jni`) e rodar `repo sync`;
+4. `ATHENA_INCLUDE_LOCKSTYLES := true` no produto do aparelho.
 
 ## Créditos
 

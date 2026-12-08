@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- LockStyles (Lunaris's lock screen clock styles). Include it in default.xml only once
+     frameworks/base has the LockStyles and blur changes (AthenaOs-onyx/android_frameworks_base,
+     athena-17-lockstyles and athena-17-ax-blur), then set ATHENA_INCLUDE_LOCKSTYLES := true. -->
+<manifest>
+  <!-- The app -->
+  <project path="packages/apps/LockStyles" name="packages_apps_LockStyles" remote="lunaris" />
+
+  <!-- Lunaris's TensorFlow adds libtensorflowlite_jni, which the app ships -->
+  <remove-project name="platform/external/tensorflow" />
+  <project path="external/tensorflow" name="external_tensorflow" remote="lunaris" groups="pdk" />
+</manifest>
