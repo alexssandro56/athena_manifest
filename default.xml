@@ -1108,6 +1108,6 @@
   <!-- Your framework forks + Infinity X apps; uncomment after the port
        (README.md, "Infinity X"). Pentas needs this one too. -->
   <!-- <include name="snippets/athena-infinity.xml" /> -->
-  <!-- Pentas; uncomment after the Yasvara port (README.md, "Pentas"). -->
-  <!-- <include name="snippets/athena-pentas.xml" /> -->
+  <!-- Pentas (AOSPA ShadeDark's), on top of GameSpace in frameworks/base -->
+  <include name="snippets/athena-pentas.xml" />
 </manifest>

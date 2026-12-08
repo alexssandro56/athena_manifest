@@ -5,8 +5,7 @@
 -->
 <!-- Pentas (game and video sidebar, by Yasvara), from AOSPA ShadeDark's tree: it needs only
      GameSpace and PentasSessionBinder in frameworks/base (AthenaOs-onyx fork, see
-     README.md, "Pentas"). Include it once that port is merged, and set
-     TARGET_INCLUDE_PENTAS := true in the device product. -->
+     README.md, "Pentas"); the device product sets TARGET_INCLUDE_PENTAS := true. -->
 <manifest>
   <remote name="shadedark" fetch="https://github.com/aospa-shadedark/" revision="refs/heads/calcite" />
 
