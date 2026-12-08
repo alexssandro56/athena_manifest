@@ -8,6 +8,7 @@
   <remote name="athena"   fetch="https://github.com/alexssandro56/" revision="refs/heads/athena-17" />
   <remote name="athenaos" fetch="https://github.com/AthenaOs-onyx/" revision="refs/heads/athena-17" />
   <remote name="infinity" fetch="https://github.com/ProjectInfinity-X/" revision="refs/heads/17" />
+  <remote name="lunaris"  fetch="https://github.com/Lunaris-AOSP/" revision="refs/heads/16.2" />
 
   <!-- ZeroOne forks in the AthenaOs-onyx organization: ATHENA's changes go on athena-17 -->
   <remove-project path="frameworks/base" />
@@ -26,6 +27,12 @@
   <project path="vendor/athena" name="android_vendor_athena" remote="athena" />
   <project path="packages/apps/AthenaCenter" name="android_packages_apps_AthenaCenter" remote="athena" />
 
-  <!-- From Infinity X: the only app that needs nothing from Infinity's framework -->
+  <!-- From Infinity X -->
   <project path="packages/apps/OmniStyle" name="packages_apps_OmniStyle" remote="infinity" />
+  <!-- Weather; needs OmniJawsClient in frameworks/base (ATHENA_INCLUDE_WEATHER) -->
+  <project path="packages/services/OmniJaws" name="packages_services_OmniJaws" remote="infinity" />
+
+  <!-- From Lunaris; needs OptimizationManager in frameworks/base (ATHENA_INCLUDE_OPTIMIZER).
+       Builds with vendor/cloax's ax_compose: do not add Lunaris's axion-sdk, it duplicates it. -->
+  <project path="packages/apps/OptimizationEngine" name="packages_apps_OptimizationEngine" remote="lunaris" />
 </manifest>
