@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <!-- Xiaomi onyx (POCO F7): ATHENA's device tree, ZeroOne's blobs, Yasvara's kernel and
-     Evolution X's hardware/xiaomi. -->
+     Evolution X's hardware/xiaomi, unmoved21's MIUI camera. -->
 <manifest>
   <remote name="yasvara-devices" fetch="https://github.com/Yasvara-Devices/" revision="refs/heads/clo-6.12" />
   <remote name="evox-devices" fetch="https://github.com/Evolution-X-Devices/" revision="refs/heads/cnb" />
@@ -23,6 +23,8 @@
   <!-- Xiaomi HALs and headers (Evolution X) -->
   <project path="hardware/xiaomi" name="hardware_xiaomi" remote="evox-devices" />
 
-  <!-- MIUI camera: add device/xiaomi/onyx-miuicamera and vendor/xiaomi/onyx-miuicamera here
-       (the device tree picks them up if present). -->
+  <!-- MIUI camera (unmoved21); the device tree picks it up when present -->
+  <remote name="unmoved21" fetch="https://github.com/unmoved21/" revision="refs/heads/lineage-24.0" />
+  <project path="device/xiaomi/onyx-miuicamera" name="android_device_xiaomi_onyx-miuicamera" remote="unmoved21" />
+  <project path="vendor/xiaomi/onyx-miuicamera" name="proprietary_vendor_xiaomi_onyx-miuicamera" remote="unmoved21" clone-depth="1" />
 </manifest>

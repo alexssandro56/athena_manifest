@@ -44,7 +44,7 @@ da ATHENA no branch `athena-17` (o `zero-17` acompanha a ZeroOne):
 | `default.xml` | manifest da ZeroOne OS (LineageOS 24 + ZeroOne), sem mudanças além dos includes no fim |
 | `snippets/lineage.xml`, `snippets/zeroone.xml` | vêm da ZeroOne OS |
 | `snippets/athena.xml` | o que a ATHENA adiciona: os forks da organização, vendor, Athena Center, OmniStyle, OmniJaws (clima), AxQuickLook e OptimizationEngine (Lunaris) |
-| `snippets/athena-onyx.xml` | o aparelho (Xiaomi onyx): árvore da ATHENA, vendor da ZeroOne, kernel da Yasvara (CLO 6.12) e `hardware/xiaomi` do Evolution X |
+| `snippets/athena-onyx.xml` | o aparelho (Xiaomi onyx): árvore da ATHENA, vendor da ZeroOne, kernel da Yasvara (CLO 6.12) , `hardware/xiaomi` do Evolution X e MIUI Camera do unmoved21 |
 | `snippets/athena-infinity.xml` | ThemeStore, Themes; **comentado** até o port |
 | `snippets/athena-pentas.xml` | Pentas (da ShadeDark), em cima do GameSpace do `frameworks_base` |
 | `snippets/athena-lockstyles.xml` | LockStyles (Lunaris) e o TensorFlow do Lunaris (`libtensorflowlite_jni`) |
