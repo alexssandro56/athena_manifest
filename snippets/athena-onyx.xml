@@ -25,6 +25,9 @@
 
   <!-- MIUI camera (unmoved21); the device tree picks it up when present -->
   <remote name="unmoved21" fetch="https://github.com/unmoved21/" revision="refs/heads/lineage-24.0" />
+
+  <!-- Dolby app (LunarisDolby), which the device tree ships with the Dolby blobs -->
+  <project path="packages/apps/LunarisDolby" name="packages_apps_LunarisDolby" remote="unmoved21" revision="refs/heads/16.0" />
   <project path="device/xiaomi/onyx-miuicamera" name="android_device_xiaomi_onyx-miuicamera" remote="unmoved21" />
   <project path="vendor/xiaomi/onyx-miuicamera" name="proprietary_vendor_xiaomi_onyx-miuicamera" remote="unmoved21" clone-depth="1" />
 </manifest>
