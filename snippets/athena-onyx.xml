@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Xiaomi onyx (POCO F7): ATHENA's device tree, and the blobs, kernel, kernel modules and
+     devicetrees from unmoved21 (the LineageOS 24 tree ATHENA's device tree is forked from). -->
+<manifest>
+  <remote name="unmoved21" fetch="https://github.com/unmoved21/" revision="refs/heads/lineage-24.0" />
+
+  <!-- Device tree (athena_onyx.mk) -->
+  <project path="device/xiaomi/onyx" name="android_device_xiaomi_onyx-" remote="athena" revision="refs/heads/lineage-24.0" />
+
+  <!-- Proprietary blobs -->
+  <project path="vendor/xiaomi/onyx" name="proprietary_vendor_xiaomi_onyx" remote="unmoved21" clone-depth="1" />
+
+  <!-- Kernel: source, vendor modules and devicetrees (kernel/xiaomi/onyx links to ../onyx-devicetrees) -->
+  <project path="kernel/xiaomi/onyx" name="android_kernel_xiaomi_onyx" remote="unmoved21" clone-depth="1" />
+  <project path="kernel/xiaomi/onyx-modules" name="android_kernel_xiaomi_onyx-modules" remote="unmoved21" clone-depth="1" />
+  <project path="kernel/xiaomi/onyx-devicetrees" name="android_kernel_xiaomi_onyx-devicetrees" remote="unmoved21" clone-depth="1" />
+
+  <!-- Xiaomi HALs and headers the device tree uses (hardware/xiaomi) -->
+  <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="github" revision="refs/heads/lineage-24.0" />
+</manifest>

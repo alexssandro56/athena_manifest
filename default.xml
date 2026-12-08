@@ -1105,6 +1105,8 @@
   <include name="snippets/lineage.xml" />
   <include name="snippets/zeroone.xml" />
   <include name="snippets/athena.xml" />
+  <!-- Xiaomi onyx: device tree, blobs, kernel -->
+  <include name="snippets/athena-onyx.xml" />
   <!-- Infinity X apps (ThemeStore, Themes); uncomment after the port
        (README.md, "Infinity X"). -->
   <!-- <include name="snippets/athena-infinity.xml" /> -->
