@@ -43,8 +43,8 @@ da ATHENA no branch `athena-17` (o `zero-17` acompanha a ZeroOne):
 |---|---|
 | `default.xml` | manifest da ZeroOne OS (LineageOS 24 + ZeroOne), sem mudanças além dos includes no fim |
 | `snippets/lineage.xml`, `snippets/zeroone.xml` | vêm da ZeroOne OS |
-| `snippets/athena.xml` | o que a ATHENA adiciona: os forks da organização, vendor, Athena Center, OmniStyle, OmniJaws (clima) e OptimizationEngine (Lunaris) |
-| `snippets/athena-infinity.xml` | AxQuickLook, ThemeStore, Themes; **comentado** até o port |
+| `snippets/athena.xml` | o que a ATHENA adiciona: os forks da organização, vendor, Athena Center, OmniStyle, OmniJaws (clima), AxQuickLook e OptimizationEngine (Lunaris) |
+| `snippets/athena-infinity.xml` | ThemeStore, Themes; **comentado** até o port |
 | `snippets/athena-pentas.xml` | Pentas (da ShadeDark); **comentado** até o port do GameSpace no `frameworks_base` |
 
 ## Sincronizar
@@ -96,7 +96,7 @@ de cada um:
 |---|---|
 | `packages_apps_OmniStyle` | **incluído**: não usa nada do framework do Infinity |
 | `packages_services_OmniJaws` (clima) | **incluído**; o `OmniJawsClient` está no PR #3 do `frameworks_base` (`ATHENA_INCLUDE_WEATHER`) |
-| `packages_services_AxQuickLook` | usa o `OmniJawsClient` e o `ax_platform_hooks` (axion-sdk da Lunaris) → `athena-infinity.xml` |
+| `packages_services_AxQuickLook` | **incluído** (`ATHENA_INCLUDE_QUICKLOOK`); o `ax_platform_hooks` está no `vendor/athena/sdk` |
 | `packages_apps_ThemeStore` | precisa dos módulos `glide-*-prebuilt` da árvore deles → `athena-infinity.xml` |
 | `packages_overlays_Themes` | ícones, fontes e formas; só aparecem com o Settings/ThemePicker deles → `athena-infinity.xml` |
 | `packages_apps_Sandbox`, `packages_apps_AppLocker`, `packages_apps_LMOFreeform`, `packages_apps_ColumbusService` | a ZeroOne já traz esses apps |

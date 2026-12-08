@@ -1105,7 +1105,7 @@
   <include name="snippets/lineage.xml" />
   <include name="snippets/zeroone.xml" />
   <include name="snippets/athena.xml" />
-  <!-- Infinity X apps (AxQuickLook, ThemeStore, Themes); uncomment after the port
+  <!-- Infinity X apps (ThemeStore, Themes); uncomment after the port
        (README.md, "Infinity X"). -->
   <!-- <include name="snippets/athena-infinity.xml" /> -->
   <!-- Pentas (AOSPA ShadeDark's), on top of GameSpace in frameworks/base -->

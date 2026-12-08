@@ -31,6 +31,8 @@
   <project path="packages/apps/OmniStyle" name="packages_apps_OmniStyle" remote="infinity" />
   <!-- Weather; needs OmniJawsClient in frameworks/base (ATHENA_INCLUDE_WEATHER) -->
   <project path="packages/services/OmniJaws" name="packages_services_OmniJaws" remote="infinity" />
+  <!-- QuickLook (ATHENA_INCLUDE_QUICKLOOK); ax_platform_hooks is in vendor/athena/sdk -->
+  <project path="packages/services/AxQuickLook" name="packages_services_AxQuickLook" remote="infinity" />
 
   <!-- From Lunaris; needs OptimizationManager in frameworks/base (ATHENA_INCLUDE_OPTIMIZER).
        Builds with vendor/cloax's ax_compose: do not add Lunaris's axion-sdk, it duplicates it. -->
