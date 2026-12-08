@@ -153,7 +153,8 @@
   <project path="hardware/qcom-caf/sm8750/audio/graphservices" name="LineageOS/android_vendor_qcom_opensource_audioreach-graphservices" groups="qcom" revision="lineage-24.0-caf-sm8750" />
   <!-- ATHENA: Lineage arpal-lx + -Wno-error=format for the Android 17 clang (branch arpal-lx-sm8750 of android_vendor_athena) -->
   <project path="hardware/qcom-caf/sm8750/audio/pal" name="android_vendor_athena" remote="athena" groups="qcom,pakala-audio" revision="refs/heads/arpal-lx-sm8750" />
-  <project path="hardware/qcom-caf/sm8750/audio/primary-hal" name="LineageOS/android_hardware_qcom_audio-ar" groups="qcom,pakala-audio" revision="lineage-24.0-caf-sm8750" />
+  <!-- ATHENA: Lineage audio-ar + acnMask fix for Android 17 (branch audio-ar-sm8750 of android_vendor_athena) -->
+  <project path="hardware/qcom-caf/sm8750/audio/primary-hal" name="android_vendor_athena" remote="athena" groups="qcom,pakala-audio" revision="refs/heads/audio-ar-sm8750" />
   <project path="hardware/qcom-caf/sm8750/data-ipa-cfg-mgr" name="LineageOS/android_vendor_qcom_opensource_data-ipa-cfg-mgr" groups="qcom,pakala-vendor" revision="lineage-24.0-caf-sm8750" />
   <project path="hardware/qcom-caf/sm8750/dataipa" name="LineageOS/android_vendor_qcom_opensource_dataipa" groups="qcom,pakala-vendor" revision="lineage-24.0-caf-sm8750" />
   <project path="hardware/qcom-caf/sm8750/display/core" name="LineageOS/android_vendor_qcom_opensource_display-core" groups="qcom" revision="lineage-24.0-caf-sm8750" />
