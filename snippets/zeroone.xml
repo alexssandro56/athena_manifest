@@ -11,7 +11,8 @@
           revision="seventeen" />
 
   <!-- ZeroOne's own apps -->
-  <project path="packages/apps/ZeroOneHub" name="ZeroOne-OS/android_packages_apps_ZeroOneHub" remote="github" revision="refs/heads/zero-17" />
+  <!-- ATHENA: pinned before "Add Device RKP (Duck) controls" (999d288), which needs IKeyboxAttestationService Duck RKP methods ATHENA's frameworks/base doesn't have yet -->
+  <project path="packages/apps/ZeroOneHub" name="ZeroOne-OS/android_packages_apps_ZeroOneHub" remote="github" revision="7ed1165ab87aaf1122bc3601032296d4a9d2b90b" upstream="refs/heads/zero-17" />
 
   <!-- Apps from their original authors (cloned into ZeroOne-OS) -->
   <project path="packages/apps/LMOFreeform" name="ZeroOne-OS/android_packages_apps_LMOFreeform" remote="github" revision="refs/heads/zero-17" />
