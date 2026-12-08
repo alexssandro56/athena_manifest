@@ -10,7 +10,7 @@
   <!-- The app -->
   <project path="packages/apps/LockStyles" name="packages_apps_LockStyles" remote="lunaris" />
 
-  <!-- Lunaris's TensorFlow adds libtensorflowlite_jni, which the app ships -->
-  <remove-project name="platform/external/tensorflow" />
-  <project path="external/tensorflow" name="external_tensorflow" remote="lunaris" groups="pdk" />
+  <!-- The app ships libtensorflowlite_jni, which AOSP's external/tensorflow already builds.
+       Lunaris's TensorFlow (16.2) is not used: its extra XNNPACK JNI library depends on
+       libpthreadpool, which Android 17 does not make visible to it. -->
 </manifest>

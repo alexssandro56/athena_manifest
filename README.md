@@ -47,7 +47,7 @@ da ATHENA no branch `athena-17` (o `zero-17` acompanha a ZeroOne):
 | `snippets/athena-onyx.xml` | o aparelho (Xiaomi onyx): árvore da ATHENA, vendor da ZeroOne, kernel da Yasvara (CLO 6.12) , `hardware/xiaomi` do Evolution X e MIUI Camera do unmoved21 |
 | `snippets/athena-infinity.xml` | ThemeStore, Themes; **comentado** até o port |
 | `snippets/athena-pentas.xml` | Pentas (da ShadeDark), em cima do GameSpace do `frameworks_base` |
-| `snippets/athena-lockstyles.xml` | LockStyles (Lunaris) e o TensorFlow do Lunaris (`libtensorflowlite_jni`) |
+| `snippets/athena-lockstyles.xml` | LockStyles (Lunaris); a `libtensorflowlite_jni` vem do `external/tensorflow` do AOSP |
 
 ## Sincronizar
 
@@ -135,8 +135,8 @@ Os estilos de relógio da tela de bloqueio do Lunaris precisam de:
 1. no `frameworks_base` da organização: os branches `athena-17-ax-platform`, `athena-17-ax-blur` e
    `athena-17-lockstyles` mesclados no `athena-17`;
 2. `vendor/athena/sdk/ax_blur` (já está lá);
-3. descomentar `snippets/athena-lockstyles.xml` no `default.xml` (traz o app e troca o
-   `external/tensorflow` pelo do Lunaris, que cria a `libtensorflowlite_jni`) e rodar `repo sync`;
+3. `snippets/athena-lockstyles.xml` no `default.xml` (traz o app; a `libtensorflowlite_jni`
+   vem do `external/tensorflow` do AOSP) e `repo sync`;
 4. `ATHENA_INCLUDE_LOCKSTYLES := true` no produto do aparelho.
 
 ## Créditos
