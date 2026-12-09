@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Apps from Lunaris (16.2) that need nothing from Lunaris's frameworks. vendor/athena
+     installs each behind a flag: ATHENA_INCLUDE_BCR, ATHENA_INCLUDE_MATLOG and
+     ATHENA_INCLUDE_BTHELPER (BtHelper links vendor/athena/sdk/hiddenapibypass). -->
+<manifest>
+  <!-- Call recording (chenxiaolong's BCR, prebuilt) -->
+  <project path="vendor/bcr" name="vendor_bcr" remote="lunaris" />
+  <!-- On-device logcat reader -->
+  <project path="packages/apps/Matlog" name="packages_apps_Matlog" remote="lunaris" />
+  <!-- Extra Bluetooth headset settings -->
+  <project path="packages/apps/BtHelper" name="packages_apps_BtHelper" remote="lunaris" />
+</manifest>

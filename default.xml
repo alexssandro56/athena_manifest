@@ -1114,4 +1114,6 @@
   <include name="snippets/athena-pentas.xml" />
   <!-- LockStyles (Lunaris), on top of the LockStyles and blur changes in frameworks/base -->
   <include name="snippets/athena-lockstyles.xml" />
+  <!-- BCR, Matlog and BtHelper (Lunaris) -->
+  <include name="snippets/athena-lunaris.xml" />
 </manifest>
