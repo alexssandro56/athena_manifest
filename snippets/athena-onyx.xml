@@ -15,10 +15,10 @@
   <!-- Proprietary blobs (ZeroOne OS) -->
   <project path="vendor/xiaomi/onyx" name="ZeroOne-OS/proprietary_vendor_xiaomi_onyx" remote="github" revision="refs/heads/onyx-17" clone-depth="1" />
 
-  <!-- Kernel (Yasvara, CLO 6.12): kernel/xiaomi/sm8735 links its dts to ../sm8735-devicetrees -->
-  <project path="kernel/xiaomi/sm8735" name="android_kernel_xiaomi_sm8735" remote="yasvara-devices" clone-depth="1" />
-  <project path="kernel/xiaomi/sm8735-modules" name="android_kernel_xiaomi_sm8735-modules" remote="yasvara-devices" clone-depth="1" />
-  <project path="kernel/xiaomi/sm8735-devicetrees" name="android_kernel_xiaomi_sm8735-devicetrees" remote="yasvara-devices" clone-depth="1" />
+  <!-- Kernel (ZeroOne, android15-6.6): kernel/xiaomi/sm8735 links its dts to ../sm8735-devicetrees -->
+  <project path="kernel/xiaomi/sm8735" name="ZeroOne-OS/android_kernel_xiaomi_sm8735" remote="github" revision="refs/heads/sm8735-17" clone-depth="1" />
+  <project path="kernel/xiaomi/sm8735-modules" name="ZeroOne-OS/android_kernel_xiaomi_sm8735-modules" remote="github" revision="refs/heads/sm8735-17" clone-depth="1" />
+  <project path="kernel/xiaomi/sm8735-devicetrees" name="ZeroOne-OS/android_kernel_xiaomi_sm8735-devicetrees" remote="github" revision="refs/heads/sm8735-17" clone-depth="1" />
 
   <!-- Xiaomi HALs and headers (Evolution X) -->
   <project path="hardware/xiaomi" name="hardware_xiaomi" remote="evox-devices" />
