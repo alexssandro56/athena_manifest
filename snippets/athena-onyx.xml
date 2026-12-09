@@ -13,7 +13,7 @@
   <project path="device/xiaomi/onyx" name="android_device_xiaomi_onyx-" remote="athena" revision="refs/heads/ccr-18649db5-p22ofu" />
 
   <!-- Proprietary blobs (ZeroOne OS) -->
-  <project path="vendor/xiaomi/onyx" name="ZeroOne-OS/proprietary_vendor_xiaomi_onyx" remote="github" revision="refs/heads/zero-17" clone-depth="1" />
+  <project path="vendor/xiaomi/onyx" name="ZeroOne-OS/proprietary_vendor_xiaomi_onyx" remote="github" revision="refs/heads/onyx-17" clone-depth="1" />
 
   <!-- Kernel (Yasvara, CLO 6.12): kernel/xiaomi/sm8735 links its dts to ../sm8735-devicetrees -->
   <project path="kernel/xiaomi/sm8735" name="android_kernel_xiaomi_sm8735" remote="yasvara-devices" clone-depth="1" />
