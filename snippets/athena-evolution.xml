@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- From Evolution X (cnb, Android 17). -->
+<manifest>
+  <remote name="evo" fetch="https://github.com/Evolution-X/" revision="refs/heads/cnb" />
+
+  <!-- Lockscreen clock plugins; the device adds them to SystemUI's config_pluginAllowlist -->
+  <project path="packages/apps/SystemUIClocks" name="packages_apps_SystemUIClocks" remote="evo" />
+  <!-- Theme store (AxThemeStore); uses frameworks/base's ThemeEngine and vendor/cloax's ax_compose -->
+  <project path="packages/apps/ThemeStore" name="packages_apps_ThemeStore" remote="evo" />
+</manifest>

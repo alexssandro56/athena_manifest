@@ -1107,7 +1107,7 @@
   <include name="snippets/athena.xml" />
   <!-- Xiaomi onyx: device tree, blobs, kernel -->
   <include name="snippets/athena-onyx.xml" />
-  <!-- Infinity X apps (ThemeStore, Themes); uncomment after the port
+  <!-- Infinity X apps (Themes); uncomment after the port
        (README.md, "Infinity X"). -->
   <!-- <include name="snippets/athena-infinity.xml" /> -->
   <!-- Pentas (AOSPA ShadeDark's), on top of GameSpace in frameworks/base -->
@@ -1116,4 +1116,6 @@
   <include name="snippets/athena-lockstyles.xml" />
   <!-- BCR, Matlog and BtHelper (Lunaris) -->
   <include name="snippets/athena-lunaris.xml" />
+  <!-- Lockscreen clocks and theme store (Evolution X) -->
+  <include name="snippets/athena-evolution.xml" />
 </manifest>
