@@ -4,10 +4,9 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <!-- Xiaomi onyx (POCO F7): ATHENA's device tree (based on unmoved21's lineage-24.0 tree)
-     with unmoved21's blobs, ZeroOne's 6.12 kernel and Evolution X's hardware/xiaomi. -->
+     with unmoved21's blobs, ZeroOne's 6.12 kernel and LineageOS' hardware/xiaomi. -->
 <manifest>
   <remote name="unmoved21" fetch="https://github.com/unmoved21/" revision="refs/heads/lineage-24.0" />
-  <remote name="evox-devices" fetch="https://github.com/Evolution-X-Devices/" revision="refs/heads/cnb" />
 
   <!-- Device tree (athena_onyx.mk) -->
   <project path="device/xiaomi/onyx" name="android_device_xiaomi_onyx-" remote="athena" revision="refs/heads/ccr-18649db5-p22ofu" />
@@ -20,8 +19,9 @@
   <project path="kernel/xiaomi/sm8735-modules" name="ZeroOne-OS/android_kernel_xiaomi_sm8735-modules" remote="github" revision="refs/heads/6.12.y" clone-depth="1" />
   <project path="kernel/xiaomi/sm8735-devicetrees" name="ZeroOne-OS/android_kernel_xiaomi_sm8735-devicetrees" remote="github" revision="refs/heads/6.12.y" clone-depth="1" />
 
-  <!-- Xiaomi HALs and headers (Evolution X) -->
-  <project path="hardware/xiaomi" name="hardware_xiaomi" remote="evox-devices" />
+  <!-- Xiaomi HALs and headers (LineageOS). Not Evolution X's: its AIDL touchfeature has
+       another API than the one the blobs use, and the blobs' Android.bp picks it up first. -->
+  <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="github" revision="refs/heads/lineage-24.0" />
 
   <!-- Dolby app (LunarisDolby), which the device tree ships with the Dolby blobs -->
   <project path="packages/apps/LunarisDolby" name="packages_apps_LunarisDolby" remote="unmoved21" revision="refs/heads/16.0" />
