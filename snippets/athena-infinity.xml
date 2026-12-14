@@ -3,16 +3,15 @@
      SPDX-FileCopyrightText: The ATHENA Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- Infinity X apps that need Infinity's frameworks/base. Infinity keeps
+<!-- Infinity X apps (the theme store comes from Evolution X instead,
+     snippets/athena-evolution.xml) that need Infinity's frameworks/base. Infinity keeps
      frameworks_base, packages_apps_Settings and packages_apps_Launcher3 on
      gitea.com/projectInfinity-x, not on GitHub.
 
-       AxThemeStore:          glide-*-prebuilt modules from Infinity's tree
        Themes:                selectable only from Infinity's Settings/ThemePicker
 
      Include from default.xml once frameworks/base and Settings (snippets/athena.xml) carry those
      ports, then set ATHENA_INCLUDE_INFINITY := true (README.md, "Infinity X"). -->
 <manifest>
-  <project path="packages/apps/ThemeStore" name="packages_apps_ThemeStore" remote="infinity" />
   <project path="packages/overlays/Themes" name="packages_overlays_Themes" remote="infinity" />
 </manifest>
