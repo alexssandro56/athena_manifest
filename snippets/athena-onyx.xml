@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <!-- Xiaomi onyx (POCO F7): ATHENA's device tree (based on unmoved21's lineage-24.0 tree)
-     with unmoved21's blobs, ZeroOne's 6.12 kernel and LineageOS' hardware/xiaomi. -->
+     with unmoved21's blobs, ZeroOne's 6.6 kernel and LineageOS' hardware/xiaomi. -->
 <manifest>
   <remote name="unmoved21" fetch="https://github.com/unmoved21/" revision="refs/heads/lineage-24.0" />
 
@@ -14,10 +14,10 @@
   <!-- Proprietary blobs (unmoved21): the exact set proprietary-files.txt lists -->
   <project path="vendor/xiaomi/onyx" name="proprietary_vendor_xiaomi_onyx" remote="unmoved21" clone-depth="1" />
 
-  <!-- Kernel (ZeroOne, 6.12.y): kernel/xiaomi/sm8735 links its dts to ../sm8735-devicetrees -->
-  <project path="kernel/xiaomi/sm8735" name="ZeroOne-OS/android_kernel_xiaomi_sm8735" remote="github" revision="refs/heads/6.12.y" clone-depth="1" />
-  <project path="kernel/xiaomi/sm8735-modules" name="ZeroOne-OS/android_kernel_xiaomi_sm8735-modules" remote="github" revision="refs/heads/6.12.y" clone-depth="1" />
-  <project path="kernel/xiaomi/sm8735-devicetrees" name="ZeroOne-OS/android_kernel_xiaomi_sm8735-devicetrees" remote="github" revision="refs/heads/6.12.y" clone-depth="1" />
+  <!-- Kernel (ZeroOne, android15-6.6): kernel/xiaomi/sm8735 links its dts to ../sm8735-devicetrees -->
+  <project path="kernel/xiaomi/sm8735" name="ZeroOne-OS/android_kernel_xiaomi_sm8735" remote="github" revision="refs/heads/sm8735-17" clone-depth="1" />
+  <project path="kernel/xiaomi/sm8735-modules" name="ZeroOne-OS/android_kernel_xiaomi_sm8735-modules" remote="github" revision="refs/heads/sm8735-17" clone-depth="1" />
+  <project path="kernel/xiaomi/sm8735-devicetrees" name="ZeroOne-OS/android_kernel_xiaomi_sm8735-devicetrees" remote="github" revision="refs/heads/sm8735-17" clone-depth="1" />
 
   <!-- Xiaomi HALs and headers (LineageOS). Not Evolution X's: its AIDL touchfeature has
        another API than the one the blobs use, and the blobs' Android.bp picks it up first. -->
