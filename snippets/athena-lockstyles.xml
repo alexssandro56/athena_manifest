@@ -8,7 +8,9 @@
      athena-17-lockstyles and athena-17-ax-blur), then set ATHENA_INCLUDE_LOCKSTYLES := true. -->
 <manifest>
   <!-- The app -->
-  <project path="packages/apps/LockStyles" name="packages_apps_LockStyles" remote="lunaris" />
+  <!-- Pinned before "Add small clock layout for independent extra info widgets [2/2]", whose
+       framework half (ExtraInfoFreeformLayout.SMALL_MODE...) our frameworks/base does not carry. -->
+  <project path="packages/apps/LockStyles" name="packages_apps_LockStyles" remote="lunaris" revision="1236e70d0ca9c78ec3f4fb6458cfed6ac4ef38ea" upstream="refs/heads/16.2" />
 
   <!-- The app ships libtensorflowlite_jni, which AOSP's external/tensorflow already builds.
        Lunaris's TensorFlow (16.2) is not used: its extra XNNPACK JNI library depends on
